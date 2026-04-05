@@ -18,13 +18,13 @@ test('dapat mengambil semua menu', function () use (&$menuData) {
     Menu::create([...$menuData, 'name' => 'Teh Manis']);
     Menu::create([...$menuData, 'name' => 'Jus Alpukat']);
 
-    $this->getJson('/api/menu')
+    $this->getJson('/api/v1/menu')
         ->assertStatus(200)
         ->assertJsonFragment(['message' => 'Berhasil mengambil data menu']);
 });
 
 test('dapat membuat menu baru', function () use (&$menuData) {
-    $this->postJson('/api/menu', $menuData)
+    $this->postJson('/api/v1/menu', $menuData)
         ->assertStatus(201)
         ->assertJsonFragment(['message' => 'Menu berhasil ditambahkan', 'name' => 'Kopi Susu']);
 
@@ -32,14 +32,14 @@ test('dapat membuat menu baru', function () use (&$menuData) {
 });
 
 test('validasi gagal saat membuat menu tanpa field wajib', function () {
-    $this->postJson('/api/menu', [])
+    $this->postJson('/api/v1/menu', [])
         ->assertStatus(422);
 });
 
 test('dapat mengambil detail menu', function () use (&$menuData) {
     $menu = Menu::create($menuData);
 
-    $this->getJson("/api/menu/{$menu->id}")
+    $this->getJson("/api/v1/menu/{$menu->id}")
         ->assertStatus(200)
         ->assertJsonFragment(['message' => 'Berhasil mengambil detail menu', 'name' => 'Kopi Susu']);
 });
@@ -47,7 +47,7 @@ test('dapat mengambil detail menu', function () use (&$menuData) {
 test('dapat mengupdate menu', function () use (&$menuData) {
     $menu = Menu::create($menuData);
 
-    $this->putJson("/api/menu/{$menu->id}", ['name' => 'Teh Manis'])
+    $this->putJson("/api/v1/menu/{$menu->id}", ['name' => 'Teh Manis'])
         ->assertStatus(200)
         ->assertJsonFragment(['message' => 'Menu berhasil diperbarui', 'name' => 'Teh Manis']);
 });
@@ -55,7 +55,7 @@ test('dapat mengupdate menu', function () use (&$menuData) {
 test('dapat menghapus menu', function () use (&$menuData) {
     $menu = Menu::create($menuData);
 
-    $this->deleteJson("/api/menu/{$menu->id}")
+    $this->deleteJson("/api/v1/menu/{$menu->id}")
         ->assertStatus(200)
         ->assertJsonFragment(['message' => 'Menu berhasil dihapus']);
 
