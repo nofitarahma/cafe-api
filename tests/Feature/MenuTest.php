@@ -47,7 +47,7 @@ test('dapat mengambil detail menu', function () use (&$menuData) {
 test('dapat mengupdate menu', function () use (&$menuData) {
     $menu = Menu::create($menuData);
 
-    $this->putJson("/api/menu/{$menu->id}", ['name' => 'Teh Manis'])
+    $this->putJson("/api/v1/menu/{$menu->id}", [...$menuData, 'name' => 'Teh Manis'])
         ->assertStatus(200)
         ->assertJsonFragment(['message' => 'Menu berhasil diperbarui', 'name' => 'Teh Manis']);
 });
